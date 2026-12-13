@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>XSMB Lab</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#14141f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<style>@font-face{font-family:"XSMB Mono";src:url(mono.woff2) format("woff2");font-display:swap}:root{--mono:"XSMB Mono","Noto Sans Mono","Roboto Mono","Droid Sans Mono",ui-monospace,monospace}</style>
+</head>
+<body>
+<div id="splash">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" fill="none" stroke="#00d4aa" stroke-width="3"/><text x="32" y="30" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#d6ffe9">XS</text><text x="32" y="47" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#00d4aa">MB</text></svg></div>
+  <h2 id="sp-title">XSMB Lab</h2>
+  <p id="sp-desc"></p>
+  <div class="pbar"><i id="sp-bar"></i></div>
+  <div class="stage" id="sp-stage">Đang chuẩn bị…</div>
+  <div class="note" id="sp-note">Lần đầu tải khoảng 40–55 MB (Python + numpy/scipy/sklearn + mã app), nên dùng Wi-Fi. Sau đó app chạy cả khi không có mạng.</div>
+</div>
+<div id="app" hidden>
+  <header class="bar">
+    <button class="ib" id="b-menu" aria-label="Mở danh mục trang"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <h1><b id="t-title">Game Lab</b><small id="t-sub"></small></h1>
+    <button class="ib" id="b-more" aria-label="Tuỳ chọn"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></svg></button>
+  </header>
+  <nav class="strip" id="strip" hidden></nav>
+  <div class="busy" id="busy"></div>
+  <main id="body"></main>
+  <div class="status" id="status" hidden></div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<nav id="drawer" aria-label="Danh mục trang"></nav>
+<div id="layers"></div>
+<div class="toasts" id="toasts"></div>
+<script>window.__MODE__ = "pwa";</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>XSMB Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14141f">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<style>
+body{display:flex;flex-direction:column;align-items:center;min-height:100vh;margin:0;padding:28px 18px 40px;box-sizing:border-box;background:radial-gradient(circle at 50% 0,#0f3b34 0,#14141f 55%)}
+.lg{width:84px;height:84px;margin-top:4vh}
+h1{font-size:26px;margin:14px 0 4px;text-align:center}
+.sub{color:var(--muted);text-align:center;margin:0 0 22px;font-size:14px;max-width:420px}
+.card{width:100%;max-width:440px;background:#1c1c2b;border:1px solid #2c2c40;border-radius:18px;padding:18px;box-sizing:border-box;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 6px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
+.pass{display:flex;gap:8px}
+.pass input{flex:1;min-width:0;font:600 17px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:12px;border-radius:12px;border:1px solid #3a3a55;background:#101019;color:var(--text)}
+.err{color:#fca5a5;font-size:14px;min-height:20px;margin-top:8px}
+.appb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:16px;border:1px solid #2f4f49;background:#18242a;color:var(--text);margin-bottom:12px;cursor:pointer;font:inherit}
+.appb:active{background:#1f3238}
+.appb b{display:block;font-size:17px}
+.appb small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.35}
+.appb .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--mono);background:#0b2a25;color:#00d4aa;border:1px solid #00d4aa55}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;max-width:440px;line-height:1.5;margin-top:8px}
+.foot a{color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" fill="none" stroke="#00d4aa" stroke-width="3"/><text x="32" y="30" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#d6ffe9">XS</text><text x="32" y="47" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#00d4aa">MB</text></svg>
+<h1>XSMB Lab</h1>
+<p class="sub">Game Lab v4.0 · Workstation Lab v11.4 — mã Python gốc chạy ngay trên máy, không cần tài khoản hay máy chủ.</p>
+
+<div class="card" id="c-wait"><p id="wait-msg">Đang chuẩn bị…</p></div>
+
+<div class="card" id="c-lock" hidden>
+  <h2>Mở khoá</h2>
+  <p>Mã app được mã hoá. Nhập mật khẩu của bạn một lần, máy này sẽ nhớ.</p>
+  <form class="pass" id="f-pass" autocomplete="off">
+    <input id="i-pass" type="password" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XSMB-…" aria-label="Mật khẩu">
+    <button class="btn primary" type="submit" id="b-unlock">Mở</button>
+  </form>
+  <div class="row" style="margin-top:8px"><label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="i-show"> hiện mật khẩu</label></div>
+  <div class="err" id="e-pass"></div>
+</div>
+
+<div class="card" id="c-apps" hidden>
+  <button class="appb" type="button" data-app="gamelab"><span class="ic">GL</span><span><b>XSMB Game Lab v4.0</b><small>Chế độ trò chơi 30 kỳ · Trainer · Đại Não lô / đặc biệt · 3 cặp lộn · nuôi lô · kiểm chứng</small></span></button>
+  <button class="appb" type="button" data-app="workstation"><span class="ic">WS</span><span><b>XSMB Workstation Lab v11.4</b><small>Workstation v10.18 + Bí Thuật Lab · dữ liệu XSMB thật (tải từ GitHub) · Trainer · Analyzer · Đại Não</small></span></button>
+  <div class="row">
+    <button class="btn primary" type="button" id="b-install" hidden>Cài app ra màn hình chính</button>
+    <button class="btn outline" type="button" id="b-lock">Khoá lại trên máy này</button>
+  </div>
+  <div class="err" id="e-apps"></div>
+</div>
+
+<p class="foot" id="foot">Dữ liệu của mỗi app chỉ lưu trong trình duyệt của máy này — nhớ <b>⋮ → Sao lưu dữ liệu (.zip)</b> định kỳ.<br>Công cụ nghiên cứu / giải trí: kỳ vọng tiền lô / đề luôn âm (đề trả 1:70, xác suất 1/100).<br><span id="ver">bản 1.0-c6f2404c</span></p>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const WANT = qs.get('app');
+const PICK = qs.has('pick');
+let B = null, KEY = null, INSTALL = null;
+
+function b64d(s) { const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('xsmb_lab', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('k');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+    r.onblocked = () => rej(new Error('blocked'));
+  });
+}
+async function kv(mode, fn) {
+  const db = await idb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('k', mode);
+    const q = fn(tx.objectStore('k'));
+    tx.oncomplete = () => res(q && q.result);
+    tx.onerror = tx.onabort = () => rej(tx.error);
+  });
+}
+const keyGet = () => kv('readonly', (s) => s.get('aes')).catch(() => null);
+const keySet = (k) => kv('readwrite', (s) => s.put(k, 'aes'));
+const keyDel = () => kv('readwrite', (s) => s.delete('aes')).catch(() => null);
+
+function norm(p) { return (p || '').normalize('NFC').toUpperCase().replace(/[\s\-_.]+/g, ''); }
+async function derive(pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pass)), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64d(B.kdf.salt), iterations: B.kdf.iter, hash: 'SHA-256'},
+    base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+}
+async function check(key) {
+  try {
+    const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(B.check.iv)}, key, b64d(B.check.ct));
+    return new TextDecoder().decode(pt) === 'XSMB-LAB-OK';
+  } catch (e) { return false; }
+}
+function show(id) { for (const c of ['c-wait', 'c-lock', 'c-apps']) $(c).hidden = c !== id; }
+function swReady(ms) {
+  if (!('serviceWorker' in navigator)) return Promise.resolve();
+  return Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, ms))]);
+}
+async function go(app) {
+  show('c-wait');
+  $('wait-msg').textContent = 'Đang mở ' + (app === 'workstation' ? 'Workstation Lab' : 'Game Lab') + '…';
+  await swReady(4000);
+  location.assign('app.html?app=' + encodeURIComponent(app));
+}
+
+$('i-show').onchange = () => { $('i-pass').type = $('i-show').checked ? 'text' : 'password'; };
+$('f-pass').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const p = $('i-pass').value;
+  $('e-pass').textContent = '';
+  if (norm(p).length < 8) { $('e-pass').textContent = 'Mật khẩu quá ngắn.'; return; }
+  $('b-unlock').disabled = true;
+  $('b-unlock').textContent = '…';
+  try {
+    const k = await derive(p);
+    if (!(await check(k))) { $('e-pass').textContent = 'Sai mật khẩu — kiểm tra lại (không phân biệt hoa/thường, dấu gạch có hay không đều được).'; return; }
+    try { await keySet(k); } catch (e) { $('e-pass').textContent = 'Trình duyệt không cho lưu khoá (chế độ ẩn danh?) — vẫn mở được lần này.'; }
+    KEY = k;
+    $('i-pass').value = '';
+    if (WANT) return go(WANT);
+    show('c-apps');
+  } catch (e) {
+    $('e-pass').textContent = 'Lỗi mở khoá: ' + e;
+  } finally {
+    $('b-unlock').disabled = false;
+    $('b-unlock').textContent = 'Mở';
+  }
+};
+for (const b of document.querySelectorAll('.appb')) b.onclick = () => go(b.dataset.app);
+$('b-lock').onclick = async () => {
+  if (!confirm('Khoá lại: máy này quên mật khẩu (dữ liệu app vẫn giữ nguyên). Tiếp tục?')) return;
+  await keyDel();
+  KEY = null;
+  show('c-lock');
+};
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INSTALL = e; $('b-install').hidden = false; });
+$('b-install').onclick = async () => {
+  if (!INSTALL) return;
+  INSTALL.prompt();
+  try { await INSTALL.userChoice; } catch (e) { }
+  INSTALL = null;
+  $('b-install').hidden = true;
+};
+addEventListener('appinstalled', () => { $('b-install').hidden = true; });
+
+(async () => {
+  if ('serviceWorker' in navigator) {
+    try { await navigator.serviceWorker.register('sw.js'); } catch (e) { console.warn('sw', e); }
+  }
+  if (!(window.crypto && crypto.subtle)) { $('wait-msg').textContent = 'Trình duyệt này không hỗ trợ giải mã (cần HTTPS và Chrome mới).'; return; }
+  try {
+    const r = await fetch('bundles.json', {cache: 'no-cache'});
+    B = await r.json();
+    $('ver').textContent = 'bản ' + B.version + ' · Pyodide ' + B.pyodide;
+  } catch (e) {
+    $('wait-msg').textContent = 'Không tải được bộ cài (bundles.json). Kiểm tra mạng rồi mở lại.';
+    return;
+  }
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
+  const k = await keyGet();
+  if (k && await check(k)) {
+    KEY = k;
+    if (WANT && !PICK) return go(WANT);
+    show('c-apps');
+  } else {
+    if (k) await keyDel();          // khoá cũ không hợp bộ cài này
+    show('c-lock');
+    setTimeout(() => $('i-pass').focus(), 100);
+  }
+})();
+</script>
+</body>
+</html>
