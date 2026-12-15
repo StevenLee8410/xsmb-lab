@@ -8,8 +8,8 @@ const $ = (id) => document.getElementById(id);
 const MODE = window.__MODE__ || 'artifact';
 const APP = MODE === 'pwa' ? (new URLSearchParams(location.search).get('app') || 'gamelab') : 'gamelab';
 const APP_INFO = {
-  gamelab: ['Game Lab', 'XSMB Game Lab v4.2', 'Trainer · Đại Não · 3 cặp lộn · nuôi lô · nuôi tiếp nhiều kỳ · ghép xiên 2 cặp lộn · kiểm chứng trò chơi.'],
-  workstation: ['Workstation Lab', 'XSMB Workstation Lab v11.4', 'Workstation v10.18 + Bí Thuật Lab — Trainer · Analyzer · Đại Não lô / đặc biệt · nuôi lô.'],
+  gamelab: ['Game Lab', 'XSMB Game Lab v4.3', 'Trainer · Đại Não · 3 cặp lộn · nuôi lô · nuôi tiếp nhiều kỳ · ghép xiên 2 cặp lộn · kiểm chứng trò chơi · tạo dàn số 3D · 4D.'],
+  workstation: ['Workstation Lab', 'XSMB Workstation Lab v11.5', '📥 Tải dữ liệu (GitHub + dán hàng loạt) · Workstation v10.19 + Bí Thuật Lab v1.4 — Trainer · Analyzer · Đại Não lô / đặc biệt · nuôi lô · ghép xiên 2 · tạo dàn số.'],
 }[APP] || ['XSMB', 'XSMB', ''];
 const W = new Worker('worker.js');
 function fileLabel(n) {
