@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 const MODE = window.__MODE__ || 'artifact';
 const APP = MODE === 'pwa' ? (new URLSearchParams(location.search).get('app') || 'gamelab') : 'gamelab';
 const APP_INFO = {
-  gamelab: ['Game Lab', 'XSMB Game Lab v4.0', 'Trainer · Đại Não · 3 cặp lộn · nuôi lô · kiểm chứng trò chơi.'],
+  gamelab: ['Game Lab', 'XSMB Game Lab v4.2', 'Trainer · Đại Não · 3 cặp lộn · nuôi lô · nuôi tiếp nhiều kỳ · ghép xiên 2 cặp lộn · kiểm chứng trò chơi.'],
   workstation: ['Workstation Lab', 'XSMB Workstation Lab v11.4', 'Workstation v10.18 + Bí Thuật Lab — Trainer · Analyzer · Đại Não lô / đặc biệt · nuôi lô.'],
 }[APP] || ['XSMB', 'XSMB', ''];
 const W = new Worker('worker.js');
