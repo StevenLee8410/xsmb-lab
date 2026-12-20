@@ -8,8 +8,8 @@ const $ = (id) => document.getElementById(id);
 const MODE = window.__MODE__ || 'artifact';
 const APP = MODE === 'pwa' ? (new URLSearchParams(location.search).get('app') || 'gamelab') : 'gamelab';
 const APP_INFO = {
-  gamelab: ['Game Lab', 'XSMB Game Lab v4.3', 'Trainer · Đại Não · 3 cặp lộn · nuôi lô · nuôi tiếp nhiều kỳ · ghép xiên 2 cặp lộn · kiểm chứng trò chơi · tạo dàn số 3D · 4D.'],
-  workstation: ['Workstation Lab', 'XSMB Workstation Lab v11.6', '📥 Tải dữ liệu (GitHub + dán hàng loạt) · Workstation v10.20 (tab 2 · 3 · 4 chỉ phân tích 30 kỳ mới nhất, Trainer 60 kỳ) + Bí Thuật Lab v1.4 — Trainer · Analyzer · Đại Não lô / đặc biệt · nuôi lô · ghép xiên 2 · tạo dàn số.'],
+  gamelab: ['Game Lab', 'XSMB Game Lab v5.0', 'Trainer · PHÂN TÍCH ĐẠI NÃO (gộp RUN ANALYZER) · 🎯 3 cặp lộn · 🐣 nuôi · 🐤 nuôi tiếp · 🚦 phễu · 🎰 dàn đầu/đuôi · 🧮 lọc lại dàn + 🚦 VÀO · ghép xiên 2 · kiểm chứng trò chơi · tạo dàn số 3D · 4D.'],
+  workstation: ['Workstation Lab', 'XSMB Workstation Lab v11.7', '📥 Tải dữ liệu (GitHub + dán hàng loạt) · Workstation v10.21 (tab 3: 3 – 4 cặp lộn TSĐ-A · 🐣 nuôi · 🐤 nuôi tiếp · ⭐ cầu ổn định; tab 2 · 3 · 4 chỉ phân tích 30 kỳ mới nhất, Trainer 60 kỳ) + Bí Thuật Lab v1.4 — Trainer · Analyzer · Đại Não lô / đặc biệt · ghép xiên 2 · tạo dàn số.'],
 }[APP] || ['XSMB', 'XSMB', ''];
 const W = new Worker('worker.js');
 function fileLabel(n) {

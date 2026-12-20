@@ -1,5 +1,5 @@
 self.__MODE__ = 'pwa';
-self.__SIZES__ = {"pyodide.asm.wasm": 8647684, "python_stdlib.zip": 2424003, "pyodide-lock.json": 1615, "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 2823762, "scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 16426457, "scikit_learn-1.7.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 5627515, "joblib-1.4.2-py3-none-any.whl": 175431, "threadpoolctl-3.5.0-py3-none-any.whl": 18414, "bundles.json": 0, "gamelab.bin": 3237379, "workstation.bin": 15429854};
+self.__SIZES__ = {"pyodide.asm.wasm": 8647684, "python_stdlib.zip": 2424003, "pyodide-lock.json": 1615, "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 2823762, "scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 16426457, "scikit_learn-1.7.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 5627515, "joblib-1.4.2-py3-none-any.whl": 175431, "threadpoolctl-3.5.0-py3-none-any.whl": 18414, "bundles.json": 0, "gamelab.bin": 4023538, "workstation.bin": 15642069};
 /* XSMB Game Lab — Web Worker: Pyodide (CPython/WebAssembly) chạy mã Python GỐC của Game Lab.
    Luồng giao diện (app.js) chỉ vẽ; mọi logic, thuật toán, trạng thái widget nằm ở đây. */
 'use strict';
@@ -326,14 +326,14 @@ self.onmessage = async (e) => {
 };
 
 /* ── bản chạy độc lập: khoá giải mã (CryptoKey AES-GCM, không xuất được) do trang mở khoá lưu trong IndexedDB ── */
-function keyLoad() {
+function keyLoad(name) {
   return new Promise((res) => {
     try {
       const r = indexedDB.open('xsmb_lab', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('k');
       r.onsuccess = () => {
         try {
-          const g = r.result.transaction('k', 'readonly').objectStore('k').get('aes');
+          const g = r.result.transaction('k', 'readonly').objectStore('k').get(name || 'aes');
           g.onsuccess = () => res(g.result || null);
           g.onerror = () => res(null);
         } catch (e) { res(null); }
@@ -342,13 +342,26 @@ function keyLoad() {
     } catch (e) { res(null); }
   });
 }
+/* v1.6: app có khoá riêng (apps.<app>.kdf trong bundles.json) → khoá 'aes_<app>'; không có → khoá chung 'aes' */
+function keyName(B, app) {
+  const a = B && B.apps && B.apps[app];
+  return a && a.kdf && a.check ? (a.key || ('aes_' + app)) : 'aes';
+}
+async function keyFor(app) {
+  let B = null;
+  try {
+    const br = await self.fetch(BASE + 'bundles.json', {cache: 'no-cache'});
+    if (br.ok) B = await br.json();
+  } catch (e) { }
+  return keyLoad(keyName(B, app));
+}
 async function loadBundle(app) {
   const br = await self.fetch(BASE + 'bundles.json', {cache: 'no-cache'});
   if (!br.ok) throw new Error('Không tải được bundles.json (' + br.status + ')');
   const B = await br.json();
   const info = B.apps && B.apps[app];
   if (!info) throw new Error('Bộ cài không có app "' + app + '"');
-  const key = await keyLoad();
+  const key = await keyLoad(keyName(B, app));
   if (!key) return null;
   const r = await self.fetch(BASE + info.file + '?v=' + info.sha256.slice(0, 16));
   if (!r.ok) throw loadFail(info.file, 'máy chủ trả HTTP ' + r.status);
@@ -389,7 +402,7 @@ async function boot(m) {
   if (MODE === 'pwa') {
     for (const k in SIZES) if (k.endsWith('.bin') && k !== APP + '.bin') totalBytes -= SIZES[k];
     /* có khoá giải mã chưa? chưa → về màn hình mở khoá ngay, khỏi tải Python vô ích */
-    if (!(await keyLoad())) { post({t: 'needkey'}); return; }
+    if (!(await keyFor(APP))) { post({t: 'needkey'}); return; }
   } else {
     let ar;
     try { ar = await _fetch(PYDIR + 'assets.json'); } catch (err) { throw loadFail('py/assets.json', String(err)); }

@@ -1,7 +1,7 @@
 {
- "version": "1.4-9623b982",
+ "version": "1.6-d62e62d4",
  "pyodide": "0.29.5",
- "built": "2026-12-15 14:04",
+ "built": "2026-12-20 13:47",
  "mtime": 1797000000,
  "kdf": {
   "alg": "PBKDF2-SHA256",
@@ -9,19 +9,29 @@
   "salt": "Iv7gLT+elFsVZ4CchAsB+Q=="
  },
  "check": {
-  "iv": "2HRlpF63rnb8wpqq",
-  "ct": "FXEKsrCi4xVLMQ4jh/J6I6J+P5RsGKsF5G/s"
+  "iv": "tAIeFb4VdeZezhG7",
+  "ct": "RgiFbT+Fg19dUyqdLftJ79kMg8wZIFdNIhwg"
  },
  "apps": {
   "gamelab": {
    "file": "gamelab.bin",
-   "size": 3237379,
-   "sha256": "ce6474412bf67c33bc034c3cf845a976a1fc509f4df630bd283f64e6daca6858"
+   "size": 4023538,
+   "sha256": "7fec3fa1b6c72047abd27dfd62fe48339a7f6bd9b421644f08c8115dc1f88ea8",
+   "key": "aes_gamelab",
+   "kdf": {
+    "alg": "PBKDF2-SHA256",
+    "iter": 600000,
+    "salt": "T9QhR5dz+bc2EesbpmcEbA=="
+   },
+   "check": {
+    "iv": "7HPBPFLUtJzEM503",
+    "ct": "8L3ODC4bile3UXZmvqs2SpNF27hYBfH6xA5+"
+   }
   },
   "workstation": {
    "file": "workstation.bin",
-   "size": 15429854,
-   "sha256": "b1f8643daaff3c828644f5cf495fae9177fbb16bca3b66e92470cd8c34a30e0c"
+   "size": 15642069,
+   "sha256": "8293080df7c664e47418beabe1badca9a7aa68a1877f1260de0edce52cad9f5b"
   }
  }
 }
