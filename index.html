@@ -36,7 +36,7 @@ h1{font-size:26px;margin:14px 0 4px;text-align:center}
 <body>
 <svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" fill="none" stroke="#00d4aa" stroke-width="3"/><text x="32" y="30" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#d6ffe9">XS</text><text x="32" y="47" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#00d4aa">MB</text></svg>
 <h1>XSMB Lab</h1>
-<p class="sub">Game Lab v5.0 · Workstation Lab v11.7 — mã Python gốc chạy ngay trên máy, không cần tài khoản hay máy chủ.</p>
+<p class="sub">Game Lab v5.2 · Workstation Lab v11.7 — mã Python gốc chạy ngay trên máy, không cần tài khoản hay máy chủ.</p>
 
 <div class="card" id="c-wait"><p id="wait-msg">Đang chuẩn bị…</p></div>
 
@@ -52,7 +52,7 @@ h1{font-size:26px;margin:14px 0 4px;text-align:center}
 </div>
 
 <div class="card" id="c-apps" hidden>
-  <button class="appb" type="button" data-app="gamelab"><span class="ic">GL</span><span><b>XSMB Game Lab v5.0</b><small>Chế độ trò chơi 30 kỳ · PHÂN TÍCH ĐẠI NÃO gộp RUN ANALYZER · 🎯 3 cặp lộn · 🐣 nuôi · 🐤 nuôi tiếp (6 chạm) · 🚦 phễu · 🎰 dàn đầu / đuôi · 🧮 lọc lại dàn + 🚦 VÀO · ghép xiên 2 · kiểm chứng · tạo dàn số 3D · 4D</small><small class="need" id="need-gamelab" hidden>🔑 Bản 1.6: Game Lab cần <b>mật khẩu mới</b> — chạm để nhập (một lần)</small></span></button>
+  <button class="appb" type="button" data-app="gamelab"><span class="ic">GL</span><span><b>XSMB Game Lab v5.2</b><small>Chế độ trò chơi 30 kỳ · PHÂN TÍCH ĐẠI NÃO gộp RUN ANALYZER · 🎯 3 / 5 cặp lộn (bỏ lô rơi · 🧠 Đại Não Cặp) · 🐣 nuôi · 🐤 nuôi tiếp (6 chạm) · 🚦 phễu · 🎰 dàn đầu / đuôi (thiếu gộp · gộp 2 dãy) · 🧮 lọc lại dàn + 🚦 VÀO · ghép xiên 2 · chuỗi tự động · ⚙ thiết lập tay · kiểm chứng · tạo dàn số 3D · 4D</small><small class="need" id="need-gamelab" hidden>🔑 Bản 1.6: Game Lab cần <b>mật khẩu mới</b> — chạm để nhập (một lần)</small></span></button>
   <button class="appb" type="button" data-app="workstation"><span class="ic">WS</span><span><b>XSMB Workstation Lab v11.7</b><small>📥 Tải dữ liệu XSMB thật (GitHub + dán hàng loạt) · Workstation v10.21 — tab 3: 3 – 4 cặp lộn TSĐ-A · 🐣 nuôi · 🐤 nuôi tiếp · ⭐ cầu ổn định; tab 2 · 3 · 4 chỉ phân tích 30 kỳ mới nhất · Bí Thuật Lab v1.4</small></span></button>
   <div class="row">
     <button class="btn primary" type="button" id="b-install" hidden>Cài app ra màn hình chính</button>
@@ -61,7 +61,7 @@ h1{font-size:26px;margin:14px 0 4px;text-align:center}
   <div class="err" id="e-apps"></div>
 </div>
 
-<p class="foot" id="foot">Dữ liệu của mỗi app chỉ lưu trong trình duyệt của máy này — nhớ <b>⋮ → Sao lưu dữ liệu (.zip)</b> định kỳ.<br>Công cụ nghiên cứu / giải trí: kỳ vọng tiền lô / đề luôn âm (đề trả 1:70, xác suất 1/100).<br><span id="ver">bản 1.6-d62e62d4</span></p>
+<p class="foot" id="foot">Dữ liệu của mỗi app chỉ lưu trong trình duyệt của máy này — nhớ <b>⋮ → Sao lưu dữ liệu (.zip)</b> định kỳ.<br>Công cụ nghiên cứu / giải trí: kỳ vọng tiền lô / đề luôn âm (đề trả 1:70, xác suất 1/100).<br><span id="ver">bản 1.7-91874359</span></p>
 
 <script>
 'use strict';
@@ -90,7 +90,7 @@ async function kv(mode, fn) {
     tx.onerror = tx.onabort = () => rej(tx.error);
   });
 }
-/* v1.6: mỗi app có thể có KHOÁ RIÊNG (apps.<app>.kdf / check trong bundles.json — Game Lab v5.0 dựng lại khi không còn mật khẩu cũ);
+/* v1.6: mỗi app có thể có KHOÁ RIÊNG (apps.<app>.kdf / check trong bundles.json — Game Lab, từ bản 1.6, dựng lại khi không còn mật khẩu cũ; 1.7 giữ nguyên khoá đó);
    app không có khoá riêng dùng khoá chung 'aes' như trước (Workstation: khoá cũ, không phải nhập lại). */
 const keyGet = (n) => kv('readonly', (s) => s.get(n || 'aes')).catch(() => null);
 const keySet = (k, n) => kv('readwrite', (s) => s.put(k, n || 'aes'));
@@ -137,12 +137,12 @@ function lockFor(app) {
   const own = app && slot(app).name !== 'aes', split = ownApps(), nm = (a) => NAMES[a] || a;
   $('lk-title').textContent = app ? 'Mở khoá ' + nm(app) : 'Mở khoá';
   $('lk-msg').innerHTML = own
-    ? 'Bản 1.6: <b>' + nm(app) + '</b> dùng <b>mật khẩu MỚI</b> (gửi kèm gói 1.6). Nhập một lần, máy này sẽ nhớ — ' +
+    ? 'Từ bản 1.6: <b>' + nm(app) + '</b> dùng <b>mật khẩu MỚI</b> (tệp 0_MAT_KHAU_GAME_LAB.txt của gói 1.6 — bản 1.7 giữ nguyên). Nhập một lần, máy này sẽ nhớ — ' +
       'app kia vẫn dùng mật khẩu cũ.'
     : (app && split.length)
-      ? 'Bản 1.6: <b>' + nm(app) + '</b> vẫn dùng <b>mật khẩu cũ</b> (như bản 1.5). Nhập một lần, máy này sẽ nhớ.'
+      ? 'Từ bản 1.6: <b>' + nm(app) + '</b> vẫn dùng <b>mật khẩu cũ</b> (như bản 1.5). Nhập một lần, máy này sẽ nhớ.'
       : split.length
-        ? 'Mã app được mã hoá. Bản 1.6: <b>' + split.map(nm).join(', ') + '</b> dùng mật khẩu MỚI, app còn lại dùng mật khẩu cũ — ' +
+        ? 'Mã app được mã hoá. Từ bản 1.6: <b>' + split.map(nm).join(', ') + '</b> dùng mật khẩu MỚI, app còn lại dùng mật khẩu cũ — ' +
           'nhập một trong hai, app kia sẽ hỏi khi bạn mở.'
         : 'Mã app được mã hoá. Nhập mật khẩu của bạn một lần, máy này sẽ nhớ.';
   $('e-pass').textContent = '';
@@ -187,7 +187,7 @@ $('f-pass').onsubmit = async (ev) => {
     if (!got.length) { $('e-pass').textContent = 'Sai mật khẩu — kiểm tra lại (không phân biệt hoa/thường, dấu gạch có hay không đều được).'; return; }
     if (want && !got.includes(want.name)) {
       $('e-pass').textContent = 'Mật khẩu này mở được app kia, chưa mở được ' + (NAMES[FOR] || FOR) + ' — ' +
-        (want.name !== 'aes' ? 'cần mật khẩu MỚI của bản 1.6.' : 'cần mật khẩu cũ.');
+        (want.name !== 'aes' ? 'cần mật khẩu MỚI (gói 1.6, bản 1.7 giữ nguyên).' : 'cần mật khẩu cũ.');
       return;
     }
     if (warn) $('e-pass').textContent = warn;
