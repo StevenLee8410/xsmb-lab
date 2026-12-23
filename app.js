@@ -8,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 const MODE = window.__MODE__ || 'artifact';
 const APP = MODE === 'pwa' ? (new URLSearchParams(location.search).get('app') || 'gamelab') : 'gamelab';
 const APP_INFO = {
-  gamelab: ['Game Lab', 'XSMB Game Lab v5.2', 'Trainer · PHÂN TÍCH ĐẠI NÃO (gộp RUN ANALYZER) · 🎯 3 / 5 cặp lộn (bỏ lô rơi · 🧠 Đại Não Cặp) · 🐣 nuôi · 🐤 nuôi tiếp · 🚦 phễu · 🎰 dàn đầu/đuôi (thiếu gộp · gộp 2 dãy) · 🧮 lọc lại dàn + 🚦 VÀO · ghép xiên 2 · chuỗi tự động · ⚙ thiết lập tay · kiểm chứng trò chơi · tạo dàn số 3D · 4D.'],
+  gamelab: ['Game Lab', 'XSMB Game Lab v5.4', 'Trainer · PHÂN TÍCH ĐẠI NÃO (gộp RUN ANALYZER) · 🎯 3 / 5 cặp lộn (luật v5.4) · 🐣 nuôi · 🐤 nuôi tiếp · 🚦 phễu · 🎰 đủ dàn kề đầu + đuôi · 🧮 lọc lại dàn 2 chu trình (≤ 5 cặp → ≤ 10 lô đơn xếp theo điểm; cầu không lộn 3 · 4 · ≥ 5 kỳ) + 🚦 VÀO (nhóm điểm cao) · 🔗 ghép xiên 2 lô đơn · ⏱ phiên 30 kỳ · 📋 phiếu kỳ tới + hoà vốn · 📒 sổ phiếu · 🏟 đấu trường phiên bản · 🔬 máy dò lệch (tự học lại Đại Não Lô qua cổng chặt) · chuỗi tự động TẮT (chỉ 🐤) / BẬT (cả 🐣) · ⚙ thiết lập tay (bỏ / không bỏ lô rơi riêng 🎯 · 🎰 · 🧮) · tab 2: TOP 9 SUMS 3 lớp v5.2 + ⭐ Dàn Tối ưu V5.2 · kiểm chứng trò chơi · tạo dàn số 3D · 4D.'],
   workstation: ['Workstation Lab', 'XSMB Workstation Lab v11.7', '📥 Tải dữ liệu (GitHub + dán hàng loạt) · Workstation v10.21 (tab 3: 3 – 4 cặp lộn TSĐ-A · 🐣 nuôi · 🐤 nuôi tiếp · ⭐ cầu ổn định; tab 2 · 3 · 4 chỉ phân tích 30 kỳ mới nhất, Trainer 60 kỳ) + Bí Thuật Lab v1.4 — Trainer · Analyzer · Đại Não lô / đặc biệt · ghép xiên 2 · tạo dàn số.'],
 }[APP] || ['XSMB', 'XSMB', ''];
 const W = new Worker('worker.js');

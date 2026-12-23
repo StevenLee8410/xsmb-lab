@@ -2,7 +2,7 @@
  "name": "XSMB Lab — Game Lab & Workstation",
  "short_name": "XSMB Lab",
  "id": "xsmb-lab",
- "description": "XSMB Game Lab v5.2 + Workstation Lab v11.7 — mã Python gốc chạy trên máy.",
+ "description": "XSMB Game Lab v5.4 + Workstation Lab v11.7 — mã Python gốc chạy trên máy.",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
@@ -32,7 +32,7 @@
  ],
  "shortcuts": [
   {
-   "name": "XSMB Game Lab v5.2",
+   "name": "XSMB Game Lab v5.4",
    "short_name": "Game Lab",
    "url": "./app.html?app=gamelab",
    "icons": [
