@@ -2,7 +2,7 @@
    • Trang + mã app (đã mã hoá): bộ đệm theo PHIÊN BẢN — bản mới lên thì thay trọn bộ.
    • Lõi Python (Pyodide + numpy/scipy/sklearn): bộ đệm riêng, giữ qua các lần cập nhật app (khỏi tải lại ~35 MB). */
 'use strict';
-const VERSION = '2.0-01f61e69';
+const VERSION = '2.2-fd1c3e53';
 const APP_CACHE = 'xsmb-app-' + VERSION;
 const RT_CACHE = 'xsmb-rt-pyodide-0.29.5';
 const SHELL = ["index.html", "app.html", "app.js", "app.css", "worker.js", "manifest.webmanifest", "bundles.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "mono.woff2"];
