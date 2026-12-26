@@ -1,7 +1,7 @@
 {
- "version": "2.3-171e40f3",
+ "version": "2.3-36a929ff",
  "pyodide": "0.29.5",
- "built": "2026-12-24 18:12",
+ "built": "2026-12-26 20:59",
  "mtime": 1797000000,
  "kdf": {
   "alg": "PBKDF2-SHA256",
@@ -15,8 +15,8 @@
  "apps": {
   "gamelab": {
    "file": "gamelab.bin",
-   "size": 4980628,
-   "sha256": "ab1c3d785e024051d43e0d22c083e6bbd6020972fc926473a4ac07ed3076a936",
+   "size": 5130256,
+   "sha256": "7a4bd38fa66f69d604785a81ee7cf9120f2bfd9cf25cff2be43a6224e40d4618",
    "key": "aes_gamelab",
    "kdf": {
     "alg": "PBKDF2-SHA256",
@@ -24,8 +24,8 @@
     "salt": "T9QhR5dz+bc2EesbpmcEbA=="
    },
    "check": {
-    "iv": "XeBqWCEiRPhiMcz2",
-    "ct": "avxv4o68bnaxW+R/CurEFmgGnRGD+PgYs29P"
+    "iv": "RU3ZPzkSwO1oLjTc",
+    "ct": "tv3WVTNlfkKouVS0Q7T0kSiDMPvxEudH0f7n"
    }
   },
   "workstation": {
