@@ -36,7 +36,7 @@ h1{font-size:26px;margin:14px 0 4px;text-align:center}
 <body>
 <svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" fill="none" stroke="#00d4aa" stroke-width="3"/><text x="32" y="30" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#d6ffe9">XS</text><text x="32" y="47" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#00d4aa">MB</text></svg>
 <h1>XSMB Lab</h1>
-<p class="sub">Game Lab v6.0 · Workstation Lab v11.7 — mã Python gốc chạy ngay trên máy, không cần tài khoản hay máy chủ.</p>
+<p class="sub">Chọn app để mở</p>
 
 <div class="card" id="c-wait"><p id="wait-msg">Đang chuẩn bị…</p></div>
 
@@ -52,8 +52,8 @@ h1{font-size:26px;margin:14px 0 4px;text-align:center}
 </div>
 
 <div class="card" id="c-apps" hidden>
-  <button class="appb" type="button" data-app="gamelab"><span class="ic">GL</span><span><b>XSMB Game Lab v6.0</b><small>Chế độ trò chơi 30 kỳ · PHÂN TÍCH ĐẠI NÃO gộp RUN ANALYZER · 🎯 3 / 5 cặp lộn (luật v5.4) · 🐣 nuôi · 🐤 nuôi tiếp (6 chạm) · 🚦 phễu · 🎰 đủ dàn kề đầu + đuôi (GỘP 7+7 · V5.6: gộp 7 chạm yếu 2 dãy · đủ 4 phía) · 🧮 lọc lại dàn 2 chu trình (≤ 5 cặp → ≤ 10 lô đơn xếp theo điểm; cầu không lộn 3 · 4 · ≥ 5 kỳ) + đồng thuận các khâu trước + 🚦 VÀO (nhóm điểm cao) · 🔗 ghép xiên 2 lô đơn · ⏱ phiên 30 kỳ (tự học lại Đại Não Lô qua cổng chặt) · chuỗi tự động TẮT (chỉ 🐤) / BẬT (cả 🐣) · 📅 khung 3 kỳ (2 – 5 lô) + 🔄 dàn 🧮 tự vào 👥 cặp được khuyên → 🔍 phân tích (chấm số khuyên + số lộn bằng thuật toán mọi khâu) → 👣 VÀO 1 · 2 · 3 lô đủ 3 lớp (hạng ≤ 10 → cầu VT → TSĐ %) nuôi 3 kỳ, lô hoặc lộn về là xoá → 🧮 lọc lại dàn khuyên (luôn đủ 7 lô) → 🔗 2 khung ghép xiên đầy đủ + ⏱ nhịp nuôi · 💼 vốn chơi + 📒 sổ khung · 📋 phiếu kỳ tới + hoà vốn · 📒 sổ phiếu · 🏟 đấu trường + 🆚 mọi cách chơi · 🔬 máy dò lệch · ⚙ thiết lập tay (bỏ / không bỏ lô rơi) · tab 2: ⭐ Dàn Tối ưu V5.2 · kiểm chứng · tạo dàn số 3D · 4D</small><small class="need" id="need-gamelab" hidden>🔑 Bản 1.6: Game Lab cần <b>mật khẩu mới</b> — chạm để nhập (một lần)</small></span></button>
-  <button class="appb" type="button" data-app="workstation"><span class="ic">WS</span><span><b>XSMB Workstation Lab v11.7</b><small>📥 Tải dữ liệu XSMB thật (GitHub + dán hàng loạt) · Workstation v10.21 — tab 3: 3 – 4 cặp lộn TSĐ-A · 🐣 nuôi · 🐤 nuôi tiếp · ⭐ cầu ổn định; tab 2 · 3 · 4 chỉ phân tích 30 kỳ mới nhất · Bí Thuật Lab v1.4</small></span></button>
+  <button class="appb" type="button" data-app="gamelab"><span class="ic">GL</span><span><b>Game Lab</b><small>v6.0 · trò chơi 30 kỳ</small><small class="need" id="need-gamelab" hidden>🔒 cần mật khẩu</small></span></button>
+  <button class="appb" type="button" data-app="workstation"><span class="ic">WS</span><span><b>Workstation Lab</b><small>v12.0 · XSMB thật</small><small class="need" id="need-workstation" hidden>🔒 cần mật khẩu</small></span></button>
   <div class="row">
     <button class="btn primary" type="button" id="b-install" hidden>Cài app ra màn hình chính</button>
     <button class="btn outline" type="button" id="b-lock">Khoá lại trên máy này</button>
@@ -61,7 +61,7 @@ h1{font-size:26px;margin:14px 0 4px;text-align:center}
   <div class="err" id="e-apps"></div>
 </div>
 
-<p class="foot" id="foot">Dữ liệu của mỗi app chỉ lưu trong trình duyệt của máy này — nhớ <b>⋮ → Sao lưu dữ liệu (.zip)</b> định kỳ.<br>Công cụ nghiên cứu / giải trí: kỳ vọng tiền lô / đề luôn âm (đề trả 1:70, xác suất 1/100).<br><span id="ver">bản 2.7-167be3e3</span></p>
+<p class="foot" id="foot">Dữ liệu chỉ lưu trên máy này — nhớ <b>⋮ → Sao lưu dữ liệu</b> định kỳ.<br>Công cụ nghiên cứu: kỳ vọng tiền lô / đề luôn âm.<br><span id="ver">bản 2.8-5473a857</span></p>
 
 <script>
 'use strict';
@@ -90,8 +90,7 @@ async function kv(mode, fn) {
     tx.onerror = tx.onabort = () => rej(tx.error);
   });
 }
-/* v1.6: mỗi app có thể có KHOÁ RIÊNG (apps.<app>.kdf / check trong bundles.json — Game Lab, từ bản 1.6, dựng lại khi không còn mật khẩu cũ; 1.7 – 2.7 giữ nguyên khoá đó);
-   app không có khoá riêng dùng khoá chung 'aes' như trước (Workstation: khoá cũ, không phải nhập lại). */
+/* mỗi app có thể có khoá riêng (apps.<app>.key / kdf / check trong bundles.json); 2.8: cả 2 app cùng khoá 'aes_gamelab' → máy đã mở Game Lab thì mở luôn Workstation */
 const keyGet = (n) => kv('readonly', (s) => s.get(n || 'aes')).catch(() => null);
 const keySet = (k, n) => kv('readwrite', (s) => s.put(k, n || 'aes'));
 const keyDel = (n) => kv('readwrite', (s) => s.delete(n || 'aes')).catch(() => null);
@@ -104,13 +103,13 @@ function slot(app) {
   const a = B && B.apps && B.apps[app];
   return a && a.kdf && a.check ? {name: a.key || ('aes_' + app), kdf: a.kdf, check: a.check} : mainSlot();
 }
-function slots() {                      // khoá chung trước, rồi khoá riêng của từng app (không trùng tên)
-  const out = [mainSlot()], seen = new Set(['aes']);
+function slots() {                      // các khoá đang dùng, không trùng tên
+  const out = [], seen = new Set();
   for (const app of Object.keys((B && B.apps) || {})) {
     const s = slot(app);
     if (!seen.has(s.name)) { seen.add(s.name); out.push(s); }
   }
-  return out;
+  return out.length ? out : [mainSlot()];
 }
 async function derive(pass, kdf) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pass)), 'PBKDF2', false, ['deriveKey']);
@@ -131,20 +130,11 @@ async function markNeed() {
     if (el) el.hidden = slot(app).name === 'aes' || await appOk(app);
   }
 }
-function ownApps() { return Object.keys((B && B.apps) || {}).filter((a) => slot(a).name !== 'aes'); }
 function lockFor(app) {
   FOR = app || null;
-  const own = app && slot(app).name !== 'aes', split = ownApps(), nm = (a) => NAMES[a] || a;
+  const nm = (a) => NAMES[a] || a;
   $('lk-title').textContent = app ? 'Mở khoá ' + nm(app) : 'Mở khoá';
-  $('lk-msg').innerHTML = own
-    ? 'Từ bản 1.6: <b>' + nm(app) + '</b> dùng <b>mật khẩu MỚI</b> (tệp 0_MAT_KHAU_GAME_LAB.txt của gói 1.6 — bản 1.7 – 2.7 giữ nguyên). Nhập một lần, máy này sẽ nhớ — ' +
-      'app kia vẫn dùng mật khẩu cũ.'
-    : (app && split.length)
-      ? 'Từ bản 1.6: <b>' + nm(app) + '</b> vẫn dùng <b>mật khẩu cũ</b> (như bản 1.5). Nhập một lần, máy này sẽ nhớ.'
-      : split.length
-        ? 'Mã app được mã hoá. Từ bản 1.6: <b>' + split.map(nm).join(', ') + '</b> dùng mật khẩu MỚI, app còn lại dùng mật khẩu cũ — ' +
-          'nhập một trong hai, app kia sẽ hỏi khi bạn mở.'
-        : 'Mã app được mã hoá. Nhập mật khẩu của bạn một lần, máy này sẽ nhớ.';
+  $('lk-msg').innerHTML = 'Nhập <b>mật khẩu Game Lab</b> (tệp 0_MAT_KHAU_GAME_LAB.txt) — dùng chung cho cả 2 app. Nhập một lần, máy này sẽ nhớ.';
   $('e-pass').textContent = '';
   show('c-lock');
   setTimeout(() => $('i-pass').focus(), 100);
@@ -186,8 +176,7 @@ $('f-pass').onsubmit = async (ev) => {
     }
     if (!got.length) { $('e-pass').textContent = 'Sai mật khẩu — kiểm tra lại (không phân biệt hoa/thường, dấu gạch có hay không đều được).'; return; }
     if (want && !got.includes(want.name)) {
-      $('e-pass').textContent = 'Mật khẩu này mở được app kia, chưa mở được ' + (NAMES[FOR] || FOR) + ' — ' +
-        (want.name !== 'aes' ? 'cần mật khẩu MỚI (gói 1.6, bản 1.7 – 2.7 giữ nguyên).' : 'cần mật khẩu cũ.');
+      $('e-pass').textContent = 'Chưa mở được ' + (NAMES[FOR] || FOR) + ' — cần mật khẩu Game Lab.';
       return;
     }
     if (warn) $('e-pass').textContent = warn;
@@ -207,7 +196,7 @@ $('f-pass').onsubmit = async (ev) => {
 for (const b of document.querySelectorAll('.appb')) b.onclick = () => go(b.dataset.app);
 $('b-lock').onclick = async () => {
   if (!confirm('Khoá lại: máy này quên mật khẩu (dữ liệu app vẫn giữ nguyên). Tiếp tục?')) return;
-  for (const s_ of slots()) await keyDel(s_.name);
+  for (const n of new Set(['aes'].concat(slots().map((x) => x.name)))) await keyDel(n);
   KEY = null;
   lockFor(null);
 };
@@ -236,6 +225,7 @@ addEventListener('appinstalled', () => { $('b-install').hidden = true; });
   }
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
   let any = false;
+  if (!slots().some((x) => x.name === 'aes')) await keyDel('aes');      // khoá chung của các bản trước: không app nào còn dùng
   for (const s_ of slots()) {                     // khoá cũ không hợp bộ cài này → quên khoá đó (khoá khác giữ nguyên)
     const k = await keyGet(s_.name);
     if (!k) continue;

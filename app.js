@@ -8,8 +8,8 @@ const $ = (id) => document.getElementById(id);
 const MODE = window.__MODE__ || 'artifact';
 const APP = MODE === 'pwa' ? (new URLSearchParams(location.search).get('app') || 'gamelab') : 'gamelab';
 const APP_INFO = {
-  gamelab: ['Game Lab', 'XSMB Game Lab v6.0', 'Trainer · PHÂN TÍCH ĐẠI NÃO (gộp RUN ANALYZER) · 🎯 3 / 5 cặp lộn (luật v5.4) · 🐣 nuôi · 🐤 nuôi tiếp · 🚦 phễu · 🎰 đủ dàn kề đầu + đuôi (GỘP 7+7 · V5.6: gộp 7 chạm yếu 2 dãy · đủ 4 phía) · 🧮 lọc lại dàn 2 chu trình (≤ 5 cặp → ≤ 10 lô đơn xếp theo điểm; cầu không lộn 3 · 4 · ≥ 5 kỳ) + đồng thuận các khâu trước + 🚦 VÀO (nhóm điểm cao) · 🔗 ghép xiên 2 lô đơn · ⏱ phiên 30 kỳ · 📋 phiếu kỳ tới + hoà vốn · 📒 sổ phiếu · 🏟 đấu trường + 🆚 mọi cách chơi · 🔬 máy dò lệch (tự học lại Đại Não Lô qua cổng chặt) · chuỗi tự động TẮT (chỉ 🐤) / BẬT (cả 🐣) · 📅 khung 3 kỳ (2 – 5 lô) + 🔄 dàn 🧮 tự vào 👥 cặp được khuyên → 🔍 phân tích (chấm số khuyên + số lộn bằng thuật toán mọi khâu) → 👣 VÀO 1 · 2 · 3 lô đủ 3 lớp (hạng ≤ 10 → cầu VT → TSĐ %) nuôi 3 kỳ, lô hoặc lộn về là xoá → 🧮 lọc lại dàn khuyên (luôn đủ 7 lô) → 🔗 2 khung ghép xiên đầy đủ + ⏱ nhịp nuôi · 💼 vốn chơi + 📒 sổ khung · ⚙ thiết lập tay (bỏ / không bỏ lô rơi riêng 🎯 · 🎰 · 🧮) · tab 2: TOP 9 SUMS 3 lớp v5.2 + ⭐ Dàn Tối ưu V5.2 · kiểm chứng trò chơi · tạo dàn số 3D · 4D.'],
-  workstation: ['Workstation Lab', 'XSMB Workstation Lab v11.7', '📥 Tải dữ liệu (GitHub + dán hàng loạt) · Workstation v10.21 (tab 3: 3 – 4 cặp lộn TSĐ-A · 🐣 nuôi · 🐤 nuôi tiếp · ⭐ cầu ổn định; tab 2 · 3 · 4 chỉ phân tích 30 kỳ mới nhất, Trainer 60 kỳ) + Bí Thuật Lab v1.4 — Trainer · Analyzer · Đại Não lô / đặc biệt · ghép xiên 2 · tạo dàn số.'],
+  gamelab: ['Game Lab', 'XSMB Game Lab v6.0', 'Trò chơi 30 kỳ'],
+  workstation: ['Workstation Lab', 'XSMB Workstation Lab v12.0', 'XSMB thật'],
 }[APP] || ['XSMB', 'XSMB', ''];
 const W = new Worker('worker.js');
 function fileLabel(n) {
@@ -923,7 +923,7 @@ function openShare(m) {
 function onExport(m, buf) {
   sheet(null, (s, close) => {
     const p = el('div', 'pad');
-    p.append(el('b', null, m.name), el('small', null, fmtKB(m.size) + ' · tệp do Game Lab xuất'));
+    p.append(el('b', null, m.name), el('small', null, fmtKB(m.size) + ' · tệp do app xuất'));
     const acts = el('div', 'acts');
     const dl = el('button', 'btn primary', 'Tải về máy');
     dl.type = 'button';
@@ -1254,7 +1254,7 @@ function setOfs(d) {
 $('b-more').onclick = () => {
   sheet(null, (s, close) => {
     const act = (v) => () => { close(); send({e: 'act', v}); };
-    s.append(sitem(APP === 'gamelab' ? 'Lưu ngay (ô kỳ + sổ trò chơi)' : 'Lưu ngay', '💾', act('save')));
+    s.append(sitem(APP === 'gamelab' ? 'Lưu ngay (ô kỳ + sổ trò chơi)' : 'Lưu ngay (kỳ mới + sổ)', '💾', act('save')));
     s.append(sitem('Cỡ chữ kết quả: lớn hơn', 'A+', () => setOfs(1)), sitem('Cỡ chữ kết quả: nhỏ hơn', 'A−', () => setOfs(-1)));
     s.append(el('div', 'sep'));
     s.append(sitem('Sao lưu dữ liệu (.zip)', '⤓', act('backup')), sitem('Nhập dữ liệu (.zip từ máy tính / bản sao lưu)', '⤒', act('restore')));
@@ -1311,6 +1311,7 @@ W.onmessage = (e) => {
     case 'ready':
       $('sp-bar').style.width = '100%';
       console.log('[web] sẵn sàng sau ' + (m.ms / 1000).toFixed(1) + ' s');
+      if (MODE === 'pwa') setTimeout(warmOther, 6000);
       break;
     case 'fs': onFs(m); break;
     case 'err': toast('Lỗi: ' + m.v, 'critical', 7000); break;
@@ -1319,6 +1320,18 @@ W.onmessage = (e) => {
   }
 };
 W.onerror = (e) => fatal('Worker: ' + (e.message || e));
+
+/* sau mỗi bản mới: nạp sẵn bó mã của app kia (~6 MB, 1 lần) → đổi app được cả khi không có mạng */
+async function warmOther() {
+  try {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller || navigator.onLine === false) return;
+    const B = await (await fetch('bundles.json')).json();
+    for (const [n, i] of Object.entries(B.apps || {})) {
+      const u = new URL(i.file + '?v=' + i.sha256.slice(0, 16), location.href).href;
+      if (n !== APP && !(await caches.match(u))) await (await fetch(u, {priority: 'low'})).arrayBuffer();
+    }
+  } catch (e) { console.warn('[web] chưa nạp sẵn app kia', e); }
+}
 
 async function loadData() {
   const local = await idbAll();

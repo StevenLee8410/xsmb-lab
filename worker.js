@@ -1,5 +1,5 @@
 self.__MODE__ = 'pwa';
-self.__SIZES__ = {"pyodide.asm.wasm": 8647684, "python_stdlib.zip": 2424003, "pyodide-lock.json": 1615, "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 2823762, "scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 16426457, "scikit_learn-1.7.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 5627515, "joblib-1.4.2-py3-none-any.whl": 175431, "threadpoolctl-3.5.0-py3-none-any.whl": 18414, "bundles.json": 0, "gamelab.bin": 5893425, "workstation.bin": 15642069};
+self.__SIZES__ = {"pyodide.asm.wasm": 8647684, "python_stdlib.zip": 2424003, "pyodide-lock.json": 1615, "numpy-2.2.5-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 2823762, "scipy-1.14.1-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 16426457, "scikit_learn-1.7.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl": 5627515, "joblib-1.4.2-py3-none-any.whl": 175431, "threadpoolctl-3.5.0-py3-none-any.whl": 18414, "bundles.json": 0, "gamelab.bin": 5890747, "workstation.bin": 5998235};
 /* XSMB Game Lab — Web Worker: Pyodide (CPython/WebAssembly) chạy mã Python GỐC của Game Lab.
    Luồng giao diện (app.js) chỉ vẽ; mọi logic, thuật toán, trạng thái widget nằm ở đây. */
 'use strict';
@@ -439,7 +439,7 @@ async function boot(m) {
     man = await loadBundle(APP);
     if (!man) { post({t: 'needkey'}); return; }
   } else {
-    step('Tải mã Game Lab (mã gốc, không sửa)…');
+    step('Tải mã app…');
     const mres = await self.fetch(BASE + 'app/manifest.json');
     if (!mres.ok) throw new Error('Không tải được app/manifest.json (' + mres.status + ')');
     man = await mres.json();
@@ -480,7 +480,7 @@ async function boot(m) {
   py.runPython("import sys\nif '/app' not in sys.path: sys.path.insert(0, '/app')");
   const boot = py.pyimport('xsmb_web.boot');
   api = {pump: boot.pump, fs_changes: boot.fs_changes};
-  step(MODE === 'pwa' ? 'Khởi động…' : (pyc ? 'Khởi động Game Lab…' : 'Biên dịch mã Game Lab lần đầu (lần sau nhanh hơn)…'));
+  step(MODE === 'pwa' ? 'Khởi động…' : (pyc ? 'Khởi động…' : 'Biên dịch mã lần đầu (lần sau nhanh hơn)…'));
   started = false;
   busy = true;
   lastYieldT = performance.now();
