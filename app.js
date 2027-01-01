@@ -9,7 +9,7 @@ const MODE = window.__MODE__ || 'artifact';
 const APP = MODE === 'pwa' ? (new URLSearchParams(location.search).get('app') || 'gamelab') : 'gamelab';
 const APP_INFO = {
   gamelab: ['Game Lab', 'XSMB Game Lab v6.0', 'Trò chơi 30 kỳ'],
-  workstation: ['Workstation Lab', 'XSMB Workstation Lab v12.0', 'XSMB thật'],
+  workstation: ['Workstation Lab', 'XSMB Workstation Lab v12.1', 'XSMB thật'],
 }[APP] || ['XSMB', 'XSMB', ''];
 const W = new Worker('worker.js');
 function fileLabel(n) {
